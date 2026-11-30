@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>🤘 THE SEVENTH 🤘</h1>
+  <h1> THE SEVENTH </h1>
   <p><strong>Official Landing Page for The Seventh - Alternative Rock Band</strong></p>
   <p>Website profil band dengan desain <i>Dark, Edgy, dan Modern</i>, dibangun menggunakan arsitektur Decoupled (Backend & Frontend terpisah).</p>
 
