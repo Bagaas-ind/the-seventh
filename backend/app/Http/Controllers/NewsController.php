@@ -15,7 +15,7 @@ class NewsController extends Controller
             $news = News::orderBy('created_at', 'desc')->get();
             return response()->json($news, 200);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to fetch news', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Failed to fetch news', 'message' => 'The request could not be completed.'], 500);
         }
     }
 
@@ -46,7 +46,7 @@ class NewsController extends Controller
         } catch (ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 422);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to create', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Failed to create', 'message' => 'The request could not be completed.'], 500);
         }
     }
 
@@ -70,7 +70,7 @@ class NewsController extends Controller
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'News not found'], 404);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to update', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Failed to update', 'message' => 'The request could not be completed.'], 500);
         }
     }
 
