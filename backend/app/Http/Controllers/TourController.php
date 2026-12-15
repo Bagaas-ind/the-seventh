@@ -13,7 +13,7 @@ class TourController extends Controller
             $tours = Tour::where('is_active', true)->orderBy('date', 'asc')->get();
             return response()->json($tours, 200);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed', 'error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'Failed', 'message' => 'The request could not be completed.'], 500);
         }
     }
 
@@ -31,7 +31,7 @@ class TourController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 422);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'The request could not be completed.'], 500);
         }
     }
 
@@ -51,7 +51,7 @@ class TourController extends Controller
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'Not found'], 404);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'The request could not be completed.'], 500);
         }
     }
 
