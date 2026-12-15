@@ -12,7 +12,7 @@ class MusicController extends Controller
         try {
             return response()->json(Music::orderBy('id', 'desc')->get(), 200);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'The request could not be completed.'], 500);
         }
     }
 
@@ -28,7 +28,7 @@ class MusicController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 422);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'The request could not be completed.'], 500);
         }
     }
 
@@ -46,7 +46,7 @@ class MusicController extends Controller
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'Not found'], 404);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['message' => 'The request could not be completed.'], 500);
         }
     }
 
