@@ -14,7 +14,7 @@ Route::get('/news/{slug}', [NewsController::class, 'show']);
 Route::get('/tours', [TourController::class, 'index']);
 Route::get('/music', [MusicController::class, 'index']);
 Route::get('/galleries', [GalleryController::class, 'index']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
 /* ---------- PROTECTED ROUTES (Admin) ---------- */
 Route::middleware('auth:sanctum')->group(function () {
