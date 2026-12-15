@@ -1,9 +1,11 @@
 <?php
 
+$frontendUrl = env('FRONTEND_URL', 'http://localhost:5173');
+
 return [
     'paths' => ['api/*', 'sanctum/csrf-cookie'],
     'allowed_methods' => ['*'],
-    'allowed_origins' => ['*'], // Mengizinkan semua origin (termasuk localhost:5173)
+    'allowed_origins' => array_filter([$frontendUrl]),
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['*'],
     'exposed_headers' => [],
