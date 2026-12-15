@@ -1,27 +1,28 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 
 class UploadController extends Controller
 {
     public function store(Request $request)
     {
-        try {
-            $request->validate([
-                'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // Max 5MB
-            ]);
+        $validated = $request->validate([
+            'image' => ['required', 'file', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:5120'],
+        ]);
 
-            if ($request->hasFile('image')) {
-                $path = $request->file('image')->store('images', 'public');
-                $url = asset('storage/' . $path); // Menghasilkan URL lengkap
-                
-                return response()->json(['url' => $url], 200);
-            }
-            
-            return response()->json(['error' => 'No file uploaded'], 400);
-        } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+        /** @var UploadedFile $image */
+        $image = $validated['image'];
+        $path = $image->store('images', 'public');
+
+        if ($path === false) {
+            return response()->json(['message' => 'Image upload failed.'], 500);
         }
+
+        return response()->json([
+            'url' => asset('storage/' . $path),
+        ], 201);
     }
 }
