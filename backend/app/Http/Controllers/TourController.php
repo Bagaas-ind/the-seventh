@@ -50,6 +50,8 @@ class TourController extends Controller
             return response()->json($tour, 200);
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'Not found'], 404);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['errors' => $e->errors()], 422);
         } catch (\Exception $e) {
             return response()->json(['message' => 'The request could not be completed.'], 500);
         }
