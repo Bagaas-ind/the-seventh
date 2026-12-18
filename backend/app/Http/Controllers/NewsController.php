@@ -69,6 +69,8 @@ class NewsController extends Controller
             return response()->json($news, 200);
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'News not found'], 404);
+        } catch (ValidationException $e) {
+            return response()->json(['errors' => $e->errors()], 422);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed to update', 'message' => 'The request could not be completed.'], 500);
         }
